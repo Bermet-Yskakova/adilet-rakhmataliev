@@ -70,6 +70,23 @@ h1{font:600 clamp(32px,5.1vw,68px)/1.1 var(--d)}h1 span span,h1 b{display:block}
 .mail{font-weight:800;font-size:clamp(18px,2.1vw,25px);display:inline-block;padding:12px 0;overflow-wrap:anywhere}.tel:hover,.mail:hover{text-decoration:underline;text-underline-offset:6px}.end .bt.k{background:#160800;color:#fff;border-color:transparent}.end .bt{border-color:#160800}
 .end{background:var(--og);color:#160800}.end .in{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}.end h2::after{background:#160800}.end p{font-weight:600;font-size:19px;margin-top:22px;max-width:44ch}.tel{font:600 clamp(24px,3vw,36px)/1.2 var(--d);display:block;white-space:nowrap}.end .cta{margin-top:20px}.end button{border:0;background:#160800;color:#fff;font-size:16px}
 footer{padding:26px max(5vw,16px);color:var(--g);font-size:15px;text-align:center}
+.bar{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--og);transform:scaleX(0);transform-origin:0 0}
+nav a{position:relative;transition:color .2s}nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--og);transform:scaleX(0);transform-origin:0 0;transition:transform .3s}nav a.cur{color:#fff}nav a.cur::after,nav a:hover::after{transform:none}
+h1 i{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+.card,.sk li,.rt li,.st li h3,.bt{transition:transform .25s,border-color .25s,background-color .25s}
+@media(hover:hover){.card:hover{transform:translateY(-6px);border-color:#ff6a13aa}.sk li:hover{transform:translateY(-3px);border-color:var(--o)}.st li:hover h3{transform:translateX(10px)}.bt:hover{transform:translateY(-2px)}.team svg:hover{fill:var(--o)}}
+.bt.h{position:relative;overflow:hidden}.bt.h::after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:#ffffff59;transform:skewX(-20deg);animation:shine 5s 2s infinite}
+@keyframes shine{0%{left:-40%}18%,100%{left:120%}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}@keyframes side{from{opacity:0;transform:translateX(-46px)}}@keyframes pop{from{opacity:0;transform:scale(.2)}70%{transform:scale(1.15)}}@keyframes gx{from{transform:scaleX(0)}}@keyframes gy{from{transform:scaleY(0)}}@keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes rise{from{opacity:0;translate:0 70px}}
+.rv:not(.on){opacity:0}.rv.on{animation:up .7s calc(var(--i,0)*90ms) cubic-bezier(.2,.7,.2,1) backwards}
+.fl .rv.on,.ls .rv.on,.st .rv.on{animation-name:side}.sk .rv.on{animation-name:pop;animation-duration:.45s}
+h2::after{transform-origin:0 0}h2.on::after{animation:gx .7s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.team.wait svg{opacity:0}.team.go svg{animation:pop .4s calc(var(--i)*22ms) backwards}
+.crm.on .ch li{transform-origin:0 100%;animation:gy .6s calc(var(--i)*45ms) cubic-bezier(.2,.7,.2,1) backwards}.crm .det li{animation:side .35s calc(var(--i,0)*60ms) backwards}
+h1 b,h1 i{animation:side .8s .1s cubic-bezier(.2,.7,.2,1) backwards}h1 i{animation-delay:.22s}.hero .lead{animation:up .7s .4s backwards}.hero .cta{animation:up .7s .55s backwards}
+.ph::before{animation:wipe .9s cubic-bezier(.7,0,.2,1) backwards}.ph img{animation:rise .9s .35s cubic-bezier(.2,.7,.2,1) backwards;transition:translate .35s ease-out}.fig{animation:up .7s .7s backwards}
+}
 @media(max-width:900px){nav{display:none}.hero .in{grid-template-columns:1fr;padding-top:44px}.ph{min-height:0;height:min(120vw,520px);margin-top:26px}.ph::before{inset:0 16%}.fig{grid-template-columns:1fr 1fr}.fig div:nth-child(3){border-left:0}.fig div:nth-child(n+3){border-top:1px solid #00000026}.g2,.job,.end .in{grid-template-columns:1fr}.g3,.pr,.sp,.sk>div{grid-template-columns:1fr}.rt{grid-template-columns:repeat(2,1fr);gap:26px 18px}.fl{grid-template-columns:1fr}.fl b.y{margin-top:14px}.st li{grid-template-columns:44px 1fr}.st p{grid-column:2}}
 @media(max-width:600px){.fig div{padding:18px 14px}.pts,.cl{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}.pane{padding-inline:14px}.crm th,.crm td{padding:12px 6px;font-size:14px}.team{gap:7px 4px}.logo{font-size:12px}.card{padding:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -78,7 +95,7 @@ footer{padding:26px max(5vw,16px);color:var(--g);font-size:15px;text-align:cente
 <body>
 <header><div class="in"><a class="logo" href="#top"><i class="sl"></i><i class="sl"></i><span lang="ru">Адилет Рахматалиев</span><span lang="en">Adilet Rakhmataliev</span></a>
 <nav><a href="#results"><span lang="ru">Результаты</span><span lang="en">Results</span></a><a href="#crm">CRM</a><a href="#cases"><span lang="ru">Опыт</span><span lang="en">Experience</span></a><a href="#skills"><span lang="ru">Навыки</span><span lang="en">Skills</span></a><a href="#contact"><span lang="ru">Контакты</span><span lang="en">Contact</span></a></nav>
-<div class="sw" role="group" aria-label="Язык / Language"><button id="ru" aria-pressed="true">RU</button><button id="en" aria-pressed="false">EN</button></div></div></header>
+<div class="sw" role="group" aria-label="Язык / Language"><button id="ru" aria-pressed="true">RU</button><button id="en" aria-pressed="false">EN</button></div></div><i class="bar"></i></header>
 <main id="top">
 <section class="band hero streak"><div class="in"><div><h1><span lang="ru"><b>Адилет</b><i>Рахматалиев</i></span><span lang="en"><b>Adilet</b><i>Rakhmataliev</i></span></h1>
 <p class="lead"><span lang="ru">Запускаю и выстраиваю продажи, маркетинг и операции в стартапах</span><span lang="en">I launch and build sales, marketing and operations in startups</span></p>
@@ -123,13 +140,30 @@ const S=[['Консультация','Consultation'],['Договор и чек'
 const C=[[1042,3],[1043,1],[1044,4],[1045,2]];let cur=0;
 const draw=()=>{const l=L(),n=['Клиент ','Client '][l];
 $('#cls').innerHTML=C.map((c,i)=>`<li><button data-i="${i}" aria-pressed="${i===cur}">${n+c[0]}<small>${S[c[1]][l]}</small></button></li>`).join('');
-$('#det').innerHTML=`<h3>${n+C[cur][0]}</h3><ul>`+S.map((s,i)=>`<li class="${i<C[cur][1]?'ok':i===C[cur][1]?'now':''}">${s[l]}${i===C[cur][1]?[': сейчас здесь',': in progress'][l]:''}</li>`).join('')+'</ul>'};
+$('#det').innerHTML=`<h3>${n+C[cur][0]}</h3><ul>`+S.map((s,i)=>`<li style="--i:${i}" class="${i<C[cur][1]?'ok':i===C[cur][1]?'now':''}">${s[l]}${i===C[cur][1]?[': сейчас здесь',': in progress'][l]:''}</li>`).join('')+'</ul>'};
 $('#cls').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw();$(`#cls [data-i="${cur}"]`).focus()}};
 const tb=[0,1,2].map(i=>$('#tb'+i)),pick=i=>tb.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;$('#pn'+j).hidden=i!==j});
 tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const k=(i+d)%3;pick(k);tb[k].focus()}}});pick(0);
 const lang=l=>{const r=document.documentElement;r.dataset.l=l;r.lang=l;for(const k of ['ru','en'])$('#'+k).setAttribute('aria-pressed',k===l);document.title=l==='en'?'Adilet Rakhmataliev':'Адилет Рахматалиев';draw();try{localStorage.setItem('l',l)}catch{}};
 $('#ru').onclick=()=>lang('ru');$('#en').onclick=()=>lang('en');
 let s='ru';try{s=localStorage.getItem('l')||s}catch{}if(location.hash==='#en'||location.hash==='#ru')s=location.hash.slice(1);lang(s==='en'?'en':'ru');
-}</script>
+}
+{const D=document,q=s=>[...D.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar=D.querySelector('.bar'),links=q('nav a'),secs=links.map(a=>D.querySelector(a.hash));let tick=0;
+const onS=()=>{tick=0;const h=D.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;let c=-1,b=-1e9;secs.forEach((e,i)=>{const t=e.getBoundingClientRect().top;if(t<innerHeight*.4&&t>b){b=t;c=i}});if(h>0&&scrollY>h-60)c=links.length-1;links.forEach((a,i)=>a.classList.toggle('cur',i===c))};
+addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(onS)},{passive:true});addEventListener('resize',onS);onS();
+if(!calm&&'IntersectionObserver'in window){
+const count=el=>{const ns=[],w=D.createTreeWalker(el,4);while(w.nextNode())ns.push(w.currentNode);
+for(const n of ns){const full=n.data,m=full.match(/\d[\d ,]*\d|\d/);if(!m)continue;const sep=(m[0].match(/[ ,]/)||[''])[0],end=+m[0].replace(/[ ,]/g,''),t0=performance.now();
+const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1300)),v=Math.round(end*(1-(1-k)**3));n.data=k<1?full.replace(m[0],String(v).replace(/\B(?=(\d{3})+$)/g,sep)):full;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
+const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting||e.boundingClientRect.top<0){const x=e.target;seen.unobserve(x);if(x.matches('.num')){if(e.isIntersecting)count(x)}else if(x.matches('.team')){x.classList.remove('wait');x.classList.add('go')}else x.classList.add('on')}},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const small=innerWidth<900;
+for(const x of q('main h2,.band:not(.hero) .lead,.card,.crm,.job,.fl>*,.ls li,.pan,.rt li,.sk li,.st li,.end .tel,.end .mail,.end .cta')){if(x.getBoundingClientRect().top<innerHeight){x.classList.add('on');continue}
+const i=[...x.parentElement.children].indexOf(x);x.style.setProperty('--i',x.matches('h2')?0:small?i%2:Math.min(i,8));x.classList.add('rv');seen.observe(x)}
+for(const x of q('.num'))seen.observe(x);
+for(const T of q('.team')){[...T.children].forEach((c,i)=>c.style.setProperty('--i',i));T.classList.add('wait');seen.observe(T)}
+q('.ch li').forEach((c,i)=>c.style.setProperty('--i',i));
+const ph=D.querySelector('.ph img');if(matchMedia('(hover:hover)').matches)D.querySelector('.hero').addEventListener('pointermove',e=>{ph.style.translate=`${(e.clientX/innerWidth-.5)*-26}px ${(e.clientY/innerHeight-.5)*-12}px`});
+}}</script>
 </body>
 </html>
